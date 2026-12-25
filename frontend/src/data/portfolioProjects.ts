@@ -7,6 +7,43 @@ import type { Project } from "../types";
  */
 export const curatedProjects: Project[] = [
   {
+    id: 9005,
+    title: "LAZULA Real Estate Platform",
+    description:
+      "A multi-tenant real estate platform that brings a team's CRM, lead intake, texting and email, follow-up plans, MLS listings, transactions, and public websites into one Laravel and Vue system.",
+    image: "/images/projects/lazula-today.jpg",
+    images: [
+      { id: 900501, project_id: 9005, image: "/images/projects/lazula-today.jpg", caption: "Today screen with the calls, tasks, and leads that need attention (demo data)" },
+      { id: 900502, project_id: 9005, image: "/images/projects/lazula-contact.jpg", caption: "Contact page with one timeline of calls, texts, emails, and notes (demo data)" },
+      { id: 900503, project_id: 9005, image: "/images/projects/lazula-people.jpg", caption: "Contacts list with stages, owners, and filters (demo data)" },
+      { id: 900504, project_id: 9005, image: "/images/projects/lazula-mobile.jpg", caption: "The CRM on a phone (demo data)" },
+    ],
+    category: "Software Development",
+    technologies:
+      "Laravel 13, PHP 8.4, Vue 3, Inertia, TypeScript, Tailwind CSS, MySQL/MariaDB, Redis, Laravel Fortify, Laravel Passport, Laravel MCP, Telnyx, Postmark, Google OAuth, Google Calendar, MLS Grid, Cloudflare R2, Claude API, OpenAI API, PHPUnit, Vitest, Linux VPS",
+    featured: 1,
+    published: 1,
+  },
+  {
+    id: 9006,
+    title: "MoveMuncie Real Estate Website",
+    description:
+      "The public home search website of The ORR Home Selling Team in Muncie, Indiana, built on LAZULA with MLS listings, plain-language and map search, monthly payment estimates, home comparison, and lead capture into the team's CRM.",
+    image: "/images/projects/movemuncie-home.jpg",
+    images: [
+      { id: 900601, project_id: 9006, image: "/images/projects/movemuncie-home.jpg", caption: "Home page with plain-language home search (local build)" },
+      { id: 900602, project_id: 9006, image: "/images/projects/movemuncie-search.jpg", caption: "Home search with filters and a map (sample listings)" },
+      { id: 900603, project_id: 9006, image: "/images/projects/movemuncie-payment.jpg", caption: "Monthly payment calculator on a home's page (sample listing)" },
+      { id: 900604, project_id: 9006, image: "/images/projects/movemuncie-mobile.jpg", caption: "Home search on a phone (sample listings)" },
+    ],
+    category: "Web Development",
+    technologies:
+      "Laravel, PHP, Blade, TypeScript, Tailwind CSS, Leaflet, MySQL/MariaDB, Redis, MLS Grid API, Cloudflare, Cloudflare R2, Schema.org, PHPUnit, Vitest",
+    live_url: "https://movemuncie.com/",
+    featured: 1,
+    published: 1,
+  },
+  {
     id: 9003,
     title: "FitQuest",
     description:

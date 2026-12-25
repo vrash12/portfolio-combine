@@ -30,6 +30,113 @@ export type ProjectCaseStudy = {
 
 export const flagshipCaseStudies: ProjectCaseStudy[] = [
   {
+    "matchTitle": "LAZULA",
+    "projectId": 9005,
+    "fallbackImage": "/images/projects/lazula-today.jpg",
+    "label": "Multi-tenant real estate CRM & AI",
+    "title": "LAZULA Real Estate Platform",
+    "summary": "A live CRM and website platform for real estate teams. It brings leads, contacts, texts, emails, follow-ups, MLS listings, and transactions into one system, with a separate website for each team.",
+    "problem": "The first client, an Indiana real estate team, worked across separate tools for its website, CRM, calls, and transactions. Contacts were repeated, follow-ups were easy to miss, and the team did not control its own system.",
+    "contribution": "I am the lead developer. I designed and built the Laravel and Vue application, the MLS data import, the lead and messaging workflows, the AI service, and the server deployment, working from the client's written tickets and feedback.",
+    "architecture": "Laravel 13 and MySQL/MariaDB serve a Vue 3 and TypeScript staff app through Inertia, while Blade renders the public team websites. Every record is scoped to its team. Redis runs the cache and queues, and scheduled jobs sync MLS listings through one shared rate limiter. A separate Laravel service, LAZULA.ai, owns all Claude and OpenAI calls and returns structured drafts that a person approves.",
+    "technologies": [
+      "Laravel 13",
+      "PHP 8.4",
+      "Vue 3",
+      "Inertia",
+      "TypeScript",
+      "Tailwind CSS",
+      "MySQL / MariaDB",
+      "Redis",
+      "Telnyx",
+      "Postmark",
+      "MLS Grid",
+      "Claude API",
+      "OpenAI API",
+      "MCP"
+    ],
+    "capabilities": [
+      {
+        "title": "Lead intake and routing",
+        "description": "Collects leads from web forms, email, calls, and texts, matches them to existing contacts by phone or email, and shares them among agents by each team's rules."
+      },
+      {
+        "title": "One contact timeline",
+        "description": "Keeps calls, texts, emails, notes, tasks, and saved home searches on one page, so an agent sees the whole history before calling."
+      },
+      {
+        "title": "Consent-aware messaging",
+        "description": "Checks email and text opt-outs before every message. Follow-up plans pause when a person replies."
+      },
+      {
+        "title": "AI with human approval",
+        "description": "Drafts replies, suggests lead sorting, and reads contract dates for staff to check. An MCP server lets Claude and ChatGPT read the CRM with each user's own access."
+      }
+    ],
+    "delivery": [
+      "Team isolation, role-based access, optional two-factor sign-in, and audit records",
+      "More than 6,800 automated tests in the code base",
+      "One shared limiter keeps every MLS request within the provider's limits",
+      "A query change cut one page over a 145,000-row table from 4–5 seconds to 0.3 seconds",
+      "Releases to a Linux VPS with a database backup first and a quick rollback"
+    ],
+    "result": "Live CRM · 6,800+ automated tests",
+    "resultLabel": "In use by a US real estate team, with more teams supported by design",
+    "proofLabel": "Explore the platform"
+  },
+  {
+    "matchTitle": "MoveMuncie",
+    "projectId": 9006,
+    "fallbackImage": "/images/projects/movemuncie-home.jpg",
+    "fallbackLiveUrl": "https://movemuncie.com/",
+    "liveLinkLabel": "Visit movemuncie.com",
+    "label": "MLS home search website",
+    "title": "MoveMuncie Real Estate Website",
+    "summary": "The live home search website of The ORR Home Selling Team in Muncie, Indiana. Buyers search MLS listings in plain words or on a map, estimate a monthly payment, and reach the team in one place.",
+    "problem": "The team needed a website it controls, with current MLS listings, useful search tools, and inquiries that go straight into its CRM instead of a separate inbox.",
+    "contribution": "I designed and built the public site on the LAZULA platform: home search and map, listing pages, payment and comparison tools, area guides, search engine basics, and the forms that create leads in the CRM.",
+    "architecture": "Laravel and Blade render the pages on the server, with TypeScript for the map, filters, and calculators. Listings from two Indiana MLS sources arrive through MLS Grid and are stored in MySQL/MariaDB. Photos are served in several sizes from Cloudflare R2, and Redis caches heavy results.",
+    "technologies": [
+      "Laravel",
+      "PHP",
+      "Blade",
+      "TypeScript",
+      "Tailwind CSS",
+      "Leaflet",
+      "MySQL / MariaDB",
+      "Redis",
+      "MLS Grid API",
+      "Cloudflare R2"
+    ],
+    "capabilities": [
+      {
+        "title": "Plain-language home search",
+        "description": "Turns a request like “3 bed ranch under $300K” into filters the visitor can see and change."
+      },
+      {
+        "title": "Map and school search",
+        "description": "Shows homes on a map with price pins and lets buyers search by area or school."
+      },
+      {
+        "title": "Matching payment estimates",
+        "description": "Search results and each home's calculator use the same tax, insurance, and HOA rules, so the monthly payment agrees on both pages."
+      },
+      {
+        "title": "Leads connected to the CRM",
+        "description": "Contact forms, saved homes, and saved searches create or update the same contact in LAZULA."
+      }
+    ],
+    "delivery": [
+      "Two MLS sources, with the listing office and data source shown on listings",
+      "Permanent page addresses for homes, with XML sitemaps and structured data",
+      "Layouts checked from small phones to desktop screens",
+      "The team's older domain, orrhomes.com, now redirects to the site"
+    ],
+    "result": "Live at movemuncie.com · 2 MLS sources",
+    "resultLabel": "Home search and lead capture connected to the team's own CRM",
+    "proofLabel": "Explore the build & live website"
+  },
+  {
     matchTitle: "FitQuest",
     projectId: 9003,
     fallbackImage: "/images/projects/fitquest-home.png",
